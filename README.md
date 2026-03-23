@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Duolingo Classroom Chat
 
-## Getting Started
+## Task
 
-First, run the development server:
+In this project, my goal was to build a **classroom chat system like Duolingo**. But not just a simple chat — the main challenge was to make everything **type-safe** and safe for users (especially students).
+
+So basically the problems were:
+
+* Users can send empty or invalid messages
+* There can be inappropriate words in messages
+* The code itself can have type errors
+
+My goal was to handle all of these:
+with TypeScript at compile time
+and with Zod at runtime
+
+---
+
+## Description
+
+To solve this, I built a simple but clean chat app using Next.js and TypeScript.
+
+* I used **TypeScript (strict mode)** to catch errors early
+* I used **Zod** to validate messages (empty, too long, bad words, etc.)
+* I integrated **React Hook Form** to handle forms more easily
+* I created a custom hook to keep the chat logic organized
+* I used **generics, utility types, and type guards** where needed
+* I added an **Error Boundary** so the app doesn’t crash badly
+
+What the app does:
+
+* Users can send messages
+* Bad words are automatically blocked or flagged
+* There is a teacher dashboard to review flagged messages
+* There is a safety monitor showing what happens (sent, blocked, flagged)
+* I also added a simple teacher auto-reply simulation
+
+---
+
+## Installation
+
+To install the project:
+
+```bash
+npm install
+```
+
+---
+
+## Usage
+
+To run the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You can:
 
-## Learn More
+* Send messages in the chat
+* See how messages are validated
+* Watch how unsafe content gets blocked or flagged
+* Check the teacher panel for moderation
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## The Core Team
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made at Qwasar SV -- Software Engineering School <img alt='Qwasar SV -- Software Engineering School's Logo' src='https://storage.googleapis.com/qwasar-public/qwasar-logo_50x50.png' width='20px' />
